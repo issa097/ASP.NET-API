@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ConsumeApiProject.Models.ShowProduct>
+
+@{
+    ViewData["Title"] = "Index";
+    string currentFilter = ViewData["CurrentFilter"] as string;
+}
+
+<h1>Products</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="searchString" value="@currentFilter" class="form-control" placeholder="Search by Name" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    @* <img src="@item.Img ?? "
+                         https:
+                         /
+                         /
+                         toppng.com/uploads/preview/hd-apple-iphone-15-plus-blue-front-and-back-view-png-image-11695041100rehlukffig.png""
+                         class="card-img-top"
+                         alt="@item.Name" /> *@
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text"><strong>Price:</strong> @item.Price</p>
+                    <p class="card-text"><strong>Quantity:</strong> @item.Quantity</p>
+                    <p class="card-text"><strong>Phone:</strong> @item.PhoneNumber</p>
+                </div>
+
+                <div class="card-footer text-center">
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-sm btn-warning me-1" })
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-sm btn-info me-1" })
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "btn btn-sm btn-danger" })
+                </div>
+            </div>
+        </div>
+    }
+</div>

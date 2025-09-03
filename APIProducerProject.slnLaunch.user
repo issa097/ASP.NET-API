@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "APIProducerProject\\APIProducerProject.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ConsumeApiProject\\ConsumeApiProject.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
